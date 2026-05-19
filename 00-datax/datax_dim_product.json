@@ -1,0 +1,36 @@
+{
+    "job": {
+        "setting": {"speed": {"channel": 2}},
+        "content": [{
+            "reader": {
+                "name": "mysqlreader",
+                "parameter": {
+                    "username": "root",
+                    "password": "Root@123456",
+                    "connection": [{
+                        "jdbcUrl": ["jdbc:mysql://master:3306/ecommerce?useSSL=false&serverTimezone=Asia/Shanghai"],
+                        "querySql": ["SELECT product_id, product_name, category, brand, price, cost, stock, DATE_FORMAT(launch_date,'%Y-%m-%d') AS launch_date, DATE_FORMAT(create_time,'%Y-%m-%d %H:%i:%s') AS create_time FROM dim_product"]
+                    }]
+                }
+            },
+            "writer": {
+                "name": "hdfswriter",
+                "parameter": {
+                    "defaultFS": "hdfs://master:9000",
+                    "fileType": "orc",
+                    "path": "/user/hive/warehouse/ods.db/dim_product",
+                    "fileName": "dim_product",
+                    "column": [
+                        {"name":"product_id","type":"bigint"},{"name":"product_name","type":"string"},
+                        {"name":"category","type":"string"},{"name":"brand","type":"string"},
+                        {"name":"price","type":"double"},{"name":"cost","type":"double"},
+                        {"name":"stock","type":"int"},{"name":"launch_date","type":"string"},
+                        {"name":"create_time","type":"string"}
+                    ],
+                    "writeMode": "truncate",
+                    "fieldDelimiter": "\t"
+                }
+            }
+        }]
+    }
+}

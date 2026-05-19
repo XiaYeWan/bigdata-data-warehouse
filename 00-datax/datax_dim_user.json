@@ -1,0 +1,35 @@
+{
+    "job": {
+        "setting": {"speed": {"channel": 2}},
+        "content": [{
+            "reader": {
+                "name": "mysqlreader",
+                "parameter": {
+                    "username": "root",
+                    "password": "Root@123456",
+                    "connection": [{
+                        "jdbcUrl": ["jdbc:mysql://master:3306/ecommerce?useSSL=false&serverTimezone=Asia/Shanghai"],
+                        "querySql": ["SELECT user_id, user_name, gender, age, city, DATE_FORMAT(register_date,'%Y-%m-%d') AS register_date, vip_level, DATE_FORMAT(create_time,'%Y-%m-%d %H:%i:%s') AS create_time FROM dim_user"]
+                    }]
+                }
+            },
+            "writer": {
+                "name": "hdfswriter",
+                "parameter": {
+                    "defaultFS": "hdfs://master:9000",
+                    "fileType": "orc",
+                    "path": "/user/hive/warehouse/ods.db/dim_user",
+                    "fileName": "dim_user",
+                    "column": [
+                        {"name":"user_id","type":"bigint"},{"name":"user_name","type":"string"},
+                        {"name":"gender","type":"string"},{"name":"age","type":"int"},
+                        {"name":"city","type":"string"},{"name":"register_date","type":"string"},
+                        {"name":"vip_level","type":"int"},{"name":"create_time","type":"string"}
+                    ],
+                    "writeMode": "truncate",
+                    "fieldDelimiter": "\t"
+                }
+            }
+        }]
+    }
+}
