@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
 </p>
 
-> 🎯 应届生大数据学习项目：基于 Hive 的电商离线数仓四层建模（ODS → DWD → DWS → ADS），覆盖 9 张表完整 ETL 链路 + DolphinScheduler 调度 + Superset 可视化。  
+> 🎯 个人学习实践：基于 Hive 的电商离线数仓四层建模（ODS → DWD → DWS → ADS），覆盖 9 张表完整 ETL 链路 + DolphinScheduler 调度 + Superset 可视化。  
 > 📝 **声明**：本项目为个人学习实践，数据均为模拟生成，运行于 VMware 虚拟机环境。
 
 ---
